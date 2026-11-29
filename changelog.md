@@ -85,9 +85,14 @@
 * polished atheron 5 even further.
 
 ### 5.0.1 [BGF]
-* fixed bug where aetheron placed the kernel read proirity in ssg io scheduler too high, causing applications that are reading massive files (1gb+) to misbehave or crash.
+* fixed bug where aetheron placed the kernel read proirity in ssg io scheduler too high, causing applications that are reading massive files (1gb+) to misbehave or crash -  note this fix drops the peak IO speeds i brought forth of in v5.0 r2.
 * renamed module from `atheron` to `aetheron` , because somebody pronounced it as "ahh-theron" instead of air-theron so the rename was neccesary to keep things relevant.
 * Started fixes on a screenshot bug where the pop up would not appear after takinga screenshot.
+
+### 5.1 
+* revamped debloat system for a stable experience.
+* added morganite lockscreen font
+* added the ability to recieve OTA updates directly via magisk app
 
 
 # LICENSE

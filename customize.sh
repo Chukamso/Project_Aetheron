@@ -476,6 +476,11 @@ ui_print " "
 ui_print " - ✅ App compilation completed"
 sleep 5
 ui_print " - 📦 Samsung assets loaded"
+ui_print " - 📦 Configuring runtime debloat assets, Please wait."
+for p in $(pm list packages -u | cut -d: -f2); do
+  pm list packages | grep -q "^package:$p$" || cmd package install-existing "$p"
+done
+sleep 5
 ui_print " - ✅ All installation steps completed"
 
 cleanup_input
