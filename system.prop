@@ -30,13 +30,6 @@ debug.sf.disable_backpressure=1
 ro.kernel.android.checkjni=0
 ro.secure=0
 persist.sys.purgeable_assets=1
-queue.oem.debug=0
-persist.sys.debug.no_visual_track=1
-debug.jank.tracking=false
-debug.hwui.profile=false
-profiler.force_disable_ulog=1
-persist.sys.jank.tracking=0
-ro.config.jank.enable=false
 ro.build.official.release=
 
 

@@ -1,6 +1,6 @@
 {
-  "version": "5.0-b",
-  "versionCode": "18",
-  "zipurl": "0",
-  "changelog": "0"
+  "version": "5.1",
+  "versionCode": "19",
+  "zipurl": "https://github.com/Chukamso/Project_Aetheron/releases/download/v5.1/Tiny.Atheron.5.zip",
+  "changelog": "https://raw.githubusercontent.com/Chukamso/Project_Aetheron/main/r_changelog.md"
 }

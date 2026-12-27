@@ -25,7 +25,7 @@
 * attempt to add circle to search functionality.
 
 ### 4.8.2
-* removed circle to search stuff, (moved to project atheron delta - beta)
+* removed circle to search stuff, (moved to project atheron - beta)
 * renamed this module from "atheron lite" to "Atheron tiny"
 * Improved performance here and there.
 * Reverted to using a tweaked version of "mq-dealine" io scheduler instead of samsung's ssg.
@@ -90,9 +90,14 @@
 * Started fixes on a screenshot bug where the pop up would not appear after takinga screenshot.
 
 ### 5.1 
-* revamped debloat system for a stable experience.
+* revamped debloat system for a more stable experience - inspired by UAD profiles used by canta.
 * added morganite lockscreen font
-* added the ability to recieve OTA updates directly via magisk app
+* OTA updates have been added, updates can be administered directly via ur root manager app (magisk,KSUN..)
+* fixed screenshot bug
+* fixed performance engine bugs
+* fixed device recognition bug during installation
+* removed many strings from system.prop
+
 
 
 # LICENSE

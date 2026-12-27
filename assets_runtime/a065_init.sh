@@ -7,10 +7,10 @@ TARGET_DIR="$MODPATH/system/etc"
 
 if [ -f "$SRC_FILE" ]; then
     
-    #Copy
+   
     cp "$SRC_FILE" "$TARGET_DIR/floating_feature.xml"
     
-    # 4.android perms
+    
     chmod 0644 "$TARGET_DIR/floating_feature.xml"
     chown 0:0 "$TARGET_DIR/floating_feature.xml"
 

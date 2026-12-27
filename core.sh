@@ -35,7 +35,6 @@ ST="/sys/devices/system/cpu/cpufreq/sugov_ext"
 [ -f "$ST/up_rate_limit_us" ] && echo "8800" > "$ST/up_rate_limit_us" 
 echo "sampling_rate block = s" >> "$LOG"
 
-
 #IO SCHED
 # Detect storage type
 if [ -d "/sys/block/mmcblk0" ]; then
@@ -101,12 +100,12 @@ fi
 
 # VM (Virtual Memory) Settings
 VM="/proc/sys/vm"
-[ -f "$VM/extfrag_threshold" ] && echo "250" > "$VM/extfrag_threshold"
+[ -f "$VM/extfrag_threshold" ] && echo "750" > "$VM/extfrag_threshold"
 [ -f "$VM/dirty_writeback_centisecs" ] && echo "10000" > "$VM/dirty_writeback_centisecs" 
 [ -f "$VM/dirty_expire_centisecs" ] && echo "1000" > "$VM/dirty_expire_centisecs"
 [ -f "$VM/overcommit_ratio" ] && echo "10" > "$VM/overcommit_ratio"
 [ -f "$VM/swappiness" ] && echo "120" > "$VM/swappiness"
-[ -f "$VM/vfs_cache_pressure" ] && echo "100" > "$VM/vfs_cache_pressure"
+[ -f "$VM/vfs_cache_pressure" ] && echo "60" > "$VM/vfs_cache_pressure"
 [ -f "$VM/watermark_scale_factor" ] && echo "70" > "$VM/watermark_scale_factor"
 [ -f "$VM/dirty_background_bytes" ] &&  echo "65536000" > "$VM/dirty_background_bytes"
 [ -f "$VM/dirty_bytes" ] && echo "104857600" > "$VM/dirty_bytes"
@@ -115,14 +114,9 @@ VM="/proc/sys/vm"
 sysctl -w vm.stat_interval=10
 sysctl -w kernel.watchdog_thresh=10
 sysctl -w kernel.nmi_watchdog=0
-# OOM Adjustments
-[ -f "$VM/oom_kill_allocating_task" ] && echo "0" > "$VM/oom_kill_allocating_task"
-[ -f "$VM/oom_dump_tasks" ] && echo "0" > "$VM/oom_dump_tasks"
 echo "iosched_block_3 = s" >> "$LOG"
 
 echo "VM_block - ioshed_block 2 = s" >> "$LOG"
-
-
 
 # ZRAM
 for zram in /dev/block/zram*; do
@@ -157,7 +151,6 @@ echo 5000 > /sys/kernel/mm/lru_gen/min_ttl_ms
 # Refresh Rate
 settings put system min_refresh_rate 60.0 
 # Performance
-settings put global low_power 0
 settings put system multicore_packet_scheduler 1 
 settings put global sem_enhanced_cpu_responsiveness 1 
 echo 0-5 > /dev/cpuset/system-background/cpus 
@@ -178,36 +171,6 @@ done
 #cached appp limit
 service call activity 51 i32 6
 echo "cached, background apps limit = s" >> "$LOG"
-
-
-sleep 10
-#[ -f "$MODPATH/runtime.sh" ] && . "$MODPATH/runtime.sh" 2>> "$LOG"
-#surfaceflinger priority
-SF_PID=$(pidof surfaceflinger)
-if [ ! -z "$SF_PID" ]; then
-    chrt -f -p 75 $SF_PID 2>/dev/null
-    renice -n -20 -p $SF_PID 2>/dev/null
-    echo $SF_PID > /dev/cpuset/top-app/tasks 2>/dev/null
-    ionice -c 2 -n 0 -p $SF_PID 2>/dev/null
-fi
-#SystemUI 
-UI_PID=$(pidof com.android.systemui)
-if [ ! -z "$UI_PID" ]; then
-    chrt -f -p 60 $UI_PID 2>/dev/null
-    renice -n -20 -p $UI_PID 2>/dev/null
-    echo $UI_PID > /dev/cpuset/top-app/tasks 2>/dev/null
-    ionice -c 2 -n 0 -p $UI_PID 2>/dev/null
-fi
-#One UI Home
-LA_PID=$(pidof com.sec.android.app.launcher)
-if [ ! -z "$LA_PID" ]; then
-
-    renice -n -20 -p $LA_PID 2>/dev/null                    
-    echo $LA_PID > /dev/cpuset/top-app/tasks 2>/dev/null    
-    ionice -c 2 -n 0 -p $LA_PID 2>/dev/null                 
-fi
-
-echo "ionice-renice pid_priority_adjust= s" >> "$LOG"
 
 # mtk mali g52mc2
 echo simple_ondemand > /sys/class/devfreq/13040000.mali/governor
